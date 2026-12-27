@@ -1,0 +1,153 @@
+{
+  "name": "Good Works Studio - State & Local Bids Monitor to Google Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## State & Local Bids Monitor to Google Sheets\n\nBy **Good Works Studio**. Daily schedule runs the Apify Actor **State & Local Government Bids Monitor** in Recurring Monitor mode and appends only brand-new bids to Google Sheets.\n\n### Setup\n1. Open **Run State & Local Bids Monitor** and select the credential **Apify Bearer Auth** (Header Auth). Set header name to `Authorization` and value to `Bearer YOUR_APIFY_TOKEN`.\n2. Open **Google Sheets Append Row**, connect your Google Sheets credential, and replace `YOUR_GOOGLE_SHEET_ID` with your spreadsheet ID.\n3. Add a header row: portal, state, solicitationId, title, agency, dueDateIso, daysUntilDue, urgencyTier, priorityScore, contactName, contactEmail, contactPhone, url.\n4. Customize `portals`, `monitorKey`, and `maxItems` if needed.\n5. Run once manually, then enable the daily schedule.\n\n### Pricing\n$0.005/run + $0.012/new bid (+$0.006/detail when extracted). Repeat bids are skipped and not charged.\nStore: https://apify.com/goodworksstudio/state-local-bids-monitor",
+        "height": 560,
+        "width": 460,
+        "color": 4
+      },
+      "id": "bids-note",
+      "name": "Setup and expected output",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -520,
+        -240
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "bids-schedule",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/goodworksstudio~state-local-bids-monitor/run-sync-get-dataset-items?memory=512",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"portals\": [\"texas_esbd\", \"bidnet_direct\", \"nyc_crol\"], \"onlyNewSinceLastRun\": true, \"monitorKey\": \"daily-bids-feed\", \"fetchDetails\": true, \"maxItems\": 25}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "bids-http",
+      "name": "Run State & Local Bids Monitor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YOUR_APIFY_CREDENTIAL_ID",
+          "name": "Apify Bearer Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Sheet1",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "portal": "={{ $json.portal }}",
+            "state": "={{ $json.state }}",
+            "solicitationId": "={{ $json.solicitationId }}",
+            "title": "={{ $json.title }}",
+            "agency": "={{ $json.agency }}",
+            "dueDateIso": "={{ $json.dueDateIso }}",
+            "daysUntilDue": "={{ $json.daysUntilDue }}",
+            "urgencyTier": "={{ $json.urgencyTier }}",
+            "priorityScore": "={{ $json.priorityScore }}",
+            "contactName": "={{ $json.contactName }}",
+            "contactEmail": "={{ $json.contactEmail }}",
+            "contactPhone": "={{ $json.contactPhone }}",
+            "url": "={{ $json.url }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "bids-sheets",
+      "name": "Google Sheets Append Row",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        540,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run State & Local Bids Monitor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run State & Local Bids Monitor": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets Append Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

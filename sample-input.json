@@ -1,0 +1,11 @@
+{
+  "portals": [
+    "texas_esbd",
+    "bidnet_direct",
+    "nyc_crol"
+  ],
+  "onlyNewSinceLastRun": true,
+  "monitorKey": "daily-bids-feed",
+  "fetchDetails": true,
+  "maxItems": 25
+}

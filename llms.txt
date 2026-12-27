@@ -1,0 +1,28 @@
+# State & Local Government Bids Monitor (MCP)
+
+> Multi-portal state and municipal RFP/RFQ monitor across Texas ESBD, BidNet Direct public listings, and NYC City Record Online, by Good Works Studio. Supports recurring delta mode so repeat bids are skipped and not charged.
+
+## Who it is for
+
+GovCon business development teams, bid managers, state/local suppliers, and AI agents monitoring open public solicitations without portal logins.
+
+## Problem it solves
+
+Checking multiple state and municipal bid portals manually wastes hours and surfaces the same open bids every day. This Actor normalizes open solicitations into one flat schema, tracks seen bids per monitorKey so you only pay for brand-new solicitations, lifts buyer contact fields to top-level CRM columns, and adds deadline urgency tiers and audit receipts.
+
+## Links
+
+- Apify Store: https://apify.com/goodworksstudio/state-local-bids-monitor
+- Apify MCP, pinned to this Actor: https://mcp.apify.com?tools=goodworksstudio/state-local-bids-monitor
+- Publisher: Good Works Studio
+
+## Pricing
+
+Pay per event. $0.005 per run plus $0.012 per bid returned ($0.006 extra per bid only when fetchDetails is true and detail content is extracted).
+100 new bids (without detail pages) = $1.21 ($0.005 run start + $0.012 x 100).
+100 new bids with extracted detail pages = $1.81.
+In Recurring Monitor mode (onlyNewSinceLastRun: true), already-delivered bids are skipped and not charged.
+
+## Verified example
+
+From a verified run on December 27, 2026: Texas ESBD solicitation IW274886 ("Herbicides", Tx Dept Crim. Justice, due 2026-12-31, urgencyTier SOON, 4 days until due, priorityScore 93) returned flat buyer contact fields (Catherine Cain, email, phone), PDF attachment link, and source audit receipt.

@@ -1,0 +1,146 @@
+[
+  {
+    "portal": "texas_esbd",
+    "state": "TX",
+    "solicitationId": "IW274886",
+    "title": "Herbicides",
+    "agency": "Tx Dept Crim. Justice/inst Div - 696",
+    "dueDate": "12/31/2026 3:00 PM",
+    "postedDate": "12/14/2026",
+    "status": "Posted",
+    "categoryOrCode": "67590-Liquid Formulation Herbicides;",
+    "url": "https://www.txsmartbuy.gov/esbd/IW274886",
+    "detailFetched": true,
+    "detailHttpStatus": 200,
+    "detailStatus": "ok",
+    "detailTitle": "Herbicides",
+    "detailText": "THE TEXAS DEPARTMENT OF CRIMINAL JUSTICE (TDCJ) IS CURRENTLY\nREQUESTING RESPONSES TO ESTABLISH A PURCHASE ORDER FOR THE\nPROCUREMENT OF HERBICIDES.",
+    "detailFields": {
+      "Solicitation ID": "IW274886",
+      "Status": "Posted",
+      "Contact Name": "Catherine Cain",
+      "Contact Number": "(936) 437-3866",
+      "Contact Email": "Catherine.Cain@tdcj.texas.gov",
+      "Response Due Date": "12/31/2026",
+      "Response Due Time": "3:00 PM",
+      "Agency/Texas SmartBuy Member Number": "696",
+      "Posting Requirement": "14+ Days for Entire Solicitation Package",
+      "State Agency Procurement Certification": "CTCD",
+      "Solicitation Posting Date": "12/14/2026",
+      "Last Modified": "12/14/2026 3:16 pm",
+      "Class/Item Code": "67590-Liquid Formulation Herbicides;",
+      "Highway Districts": "District 1,\nDistrict 2,\nDistrict 3,\nDistrict 4,\nDistrict 5,\nDistrict 6,\nDistrict 7,\nDistrict 8,\nDistrict 9,\nDistrict 10,\nDistrict 11,\nDistrict 12,\nDistrict 13,\nDistrict 14,\nDistrict 15,\nDistrict 16,\nDistrict 17,\nDistrict 18,\nDistrict 19,\nDistrict 20,\nDistrict 21,\nDistrict 22,\nDistrict 23,\nDistrict 24,\nDistrict 25"
+    },
+    "detailAttachments": [
+      {
+        "name": "ESBD_582442_1797283003268_01. IW274886.pdf",
+        "description": "Instructions to respondents",
+        "url": "https://www.txsmartbuy.gov/core/media/media.nl?id=34287729&c=852252&h=nrGQD3fHJKiWBndmjbplonfaQjGmoUtI2PZpuV7qoFI_q9Sd&_xt=.pdf"
+      }
+    ],
+    "detailNote": null,
+    "urgencyTier": "SOON",
+    "daysUntilDue": 4,
+    "priorityScore": 93,
+    "dueDateIso": "2026-12-31",
+    "contactName": "Catherine Cain",
+    "contactEmail": "Catherine.Cain@tdcj.texas.gov",
+    "contactPhone": "(936) 437-3866",
+    "auditReceipt": {
+      "portal": "texas_esbd",
+      "sourceUrl": "https://www.txsmartbuy.gov/esbd/IW274886",
+      "pulledAtUtc": "2026-12-27T04:38:21.989Z"
+    }
+  },
+  {
+    "portal": "nyc_crol",
+    "state": "NY",
+    "solicitationId": "20261217029",
+    "title": "Rubber Edges and Accessories",
+    "agency": "Sanitation",
+    "dueDate": "2026-12-24",
+    "postedDate": "2026-12-24",
+    "status": "Notice",
+    "categoryOrCode": "Public Comment on Contract Awards",
+    "url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261217029",
+    "detailFetched": true,
+    "detailHttpStatus": 200,
+    "detailStatus": "ok",
+    "detailTitle": "Rubber Edges and Accessories",
+    "detailText": "This is a notice that NYC Department of Sanitation is seeking comments from the public about the proposed contract below.\nContract Type: Contract\nContractor: Aldoray & Associates Corp\nContractor Address : 8520 Foster Avenue, Second Floor, Brooklyn, NY 11236\nScope of Services: Rubber Edges and Accessories\nMaximum Value : $ 400,000.00\nTerm: January 11, 2027 to January 10, 2030\nE-PIN: 82727W0024001\nProcurement Method: M/WBE Small Purchase\nProcurement Policy Board Rule: Section 3-08 (c)(1)(iv)\nHow can I comment on this proposed contract award?\nPlease submit your comment to PublicComments@dsny.nyc.gov. Be sure to include the E-PIN above in your message.\nComments must be submitted before 11:59 P.M. EST on Thursday, December 31, 2026",
+    "detailFields": {
+      "Section": "Public Comment on Contract Awards",
+      "Agency Name": "Sanitation (DSNY)",
+      "Status": "Archived",
+      "Publication Date": "12/24/2026",
+      "Notice Type": "Notice"
+    },
+    "detailAttachments": [],
+    "detailNote": null,
+    "urgencyTier": "OPEN",
+    "daysUntilDue": -3,
+    "priorityScore": 45,
+    "dueDateIso": "2026-12-24",
+    "contactName": null,
+    "contactEmail": "PublicComments@dsny.nyc.gov",
+    "contactPhone": null,
+    "auditReceipt": {
+      "portal": "nyc_crol",
+      "sourceUrl": "https://a856-cityrecord.nyc.gov/RequestDetail/20261217029",
+      "pulledAtUtc": "2026-12-27T04:38:21.989Z"
+    }
+  },
+  {
+    "portal": "texas_esbd",
+    "state": "TX",
+    "solicitationId": "IW274825",
+    "title": "Herbicides",
+    "agency": "Tx Dept Crim. Justice/inst Div - 696",
+    "dueDate": "12/31/2026 3:00 PM",
+    "postedDate": "12/14/2026",
+    "status": "Posted",
+    "categoryOrCode": "67590-Liquid Formulation Herbicides;",
+    "url": "https://www.txsmartbuy.gov/esbd/IW274825",
+    "detailFetched": true,
+    "detailHttpStatus": 200,
+    "detailStatus": "ok",
+    "detailTitle": "Herbicides",
+    "detailText": "THE TEXAS DEPARTMENT OF CRIMINAL JUSTICE (TDCJ) IS CURRENTLY\nREQUESTING RESPONSES TO ESTABLISH A PURCHASE ORDER FOR THE\nPROCUREMENT OF HERBICIDES.",
+    "detailFields": {
+      "Solicitation ID": "IW274825",
+      "Status": "Posted",
+      "Contact Name": "Catherine Cain",
+      "Contact Number": "(936) 437-3866",
+      "Contact Email": "Catherine.Cain@tdcj.texas.gov",
+      "Response Due Date": "12/31/2026",
+      "Response Due Time": "3:00 PM",
+      "Agency/Texas SmartBuy Member Number": "696",
+      "Posting Requirement": "14+ Days for Entire Solicitation Package",
+      "State Agency Procurement Certification": "CTCD",
+      "Solicitation Posting Date": "12/14/2026",
+      "Last Modified": "12/14/2026 3:06 pm",
+      "Class/Item Code": "67590-Liquid Formulation Herbicides;",
+      "Highway Districts": "District 1,\nDistrict 2,\nDistrict 3,\nDistrict 4,\nDistrict 5,\nDistrict 6,\nDistrict 7,\nDistrict 8,\nDistrict 9,\nDistrict 10,\nDistrict 11,\nDistrict 12,\nDistrict 13,\nDistrict 14,\nDistrict 15,\nDistrict 16,\nDistrict 17,\nDistrict 18,\nDistrict 19,\nDistrict 20,\nDistrict 21,\nDistrict 22,\nDistrict 23,\nDistrict 24,\nDistrict 25"
+    },
+    "detailAttachments": [
+      {
+        "name": "ESBD_582440_1797282371233_01. IW274886.pdf",
+        "description": "Instructions to respondents",
+        "url": "https://www.txsmartbuy.gov/core/media/media.nl?id=34287717&c=852252&h=NiwrRNztDMgbLut1gxdMXE6AZK_7tobEnpau2dTkevEyk0hn&_xt=.pdf"
+      }
+    ],
+    "detailNote": null,
+    "urgencyTier": "SOON",
+    "daysUntilDue": 4,
+    "priorityScore": 93,
+    "dueDateIso": "2026-12-31",
+    "contactName": "Catherine Cain",
+    "contactEmail": "Catherine.Cain@tdcj.texas.gov",
+    "contactPhone": "(936) 437-3866",
+    "auditReceipt": {
+      "portal": "texas_esbd",
+      "sourceUrl": "https://www.txsmartbuy.gov/esbd/IW274825",
+      "pulledAtUtc": "2026-12-27T04:38:21.989Z"
+    }
+  }
+]

@@ -1,0 +1,4 @@
+portal,state,solicitationId,title,agency,dueDateIso,daysUntilDue,urgencyTier,priorityScore,contactName,contactEmail,contactPhone,url
+texas_esbd,TX,IW274886,Herbicides,Tx Dept Crim. Justice/inst Div - 696,2026-12-31,4,SOON,93,Catherine Cain,Catherine.Cain@tdcj.texas.gov,(936) 437-3866,https://www.txsmartbuy.gov/esbd/IW274886
+nyc_crol,NY,20261217029,Rubber Edges and Accessories,Sanitation,2026-12-24,-3,OPEN,45,,PublicComments@dsny.nyc.gov,,https://a856-cityrecord.nyc.gov/RequestDetail/20261217029
+texas_esbd,TX,IW274825,Herbicides,Tx Dept Crim. Justice/inst Div - 696,2026-12-31,4,SOON,93,Catherine Cain,Catherine.Cain@tdcj.texas.gov,(936) 437-3866,https://www.txsmartbuy.gov/esbd/IW274825
