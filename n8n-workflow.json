@@ -1,20 +1,20 @@
 {
-  "name": "Good Works Studio - State & Local Bids Monitor to Google Sheets",
+  "name": "Daily State and Local Open Bids to Google Sheets and Slack",
   "nodes": [
     {
       "parameters": {
-        "content": "## State & Local Bids Monitor to Google Sheets\n\nBy **Good Works Studio**. Daily schedule runs the Apify Actor **State & Local Government Bids Monitor** in Recurring Monitor mode and appends only brand-new bids to Google Sheets.\n\n### Setup\n1. Open **Run State & Local Bids Monitor** and select the credential **Apify Bearer Auth** (Header Auth). Set header name to `Authorization` and value to `Bearer YOUR_APIFY_TOKEN`.\n2. Open **Google Sheets Append Row**, connect your Google Sheets credential, and replace `YOUR_GOOGLE_SHEET_ID` with your spreadsheet ID.\n3. Add a header row: portal, state, solicitationId, title, agency, dueDateIso, daysUntilDue, urgencyTier, priorityScore, contactName, contactEmail, contactPhone, url.\n4. Customize `portals`, `monitorKey`, and `maxItems` if needed.\n5. Run once manually, then enable the daily schedule.\n\n### Pricing\n$0.005/run + $0.012/new bid (+$0.006/detail when extracted). Repeat bids are skipped and not charged.\nStore: https://apify.com/goodworksstudio/state-local-bids-monitor",
-        "height": 560,
-        "width": 460,
+        "content": "## Daily State and Local Open Bids to Google Sheets and Slack\n\nBy **Good Works Studio**. Runs daily, computes yesterday-to-today as the monitoring window, calls the Apify Actor **State & Local Government Bids Monitor**, keeps active open bids, appends those bids to Google Sheets, and alerts Slack.\n\nThe Actor's recurring monitor (`onlyNewSinceLastRun`) returns only bids that are new since the previous run for the same `monitorKey`, so repeat bids are not charged again. The date window is recorded on the run input for the daily check; the Actor itself returns new open listings rather than filtering by a date field.\n\nActive open bids kept by the filter: status is not Award and not Notice, and `daysUntilDue` is 0 or more. NYC award notices and public-comment-on-award notices are dropped.\n\n### Setup\n1. Open **Run State & Local Bids Monitor** and select or create a Header Auth credential named **Apify Bearer Auth** (`Authorization: Bearer YOUR_APIFY_TOKEN`).\n2. Open **Google Sheets Append Bid Row**, connect Google Sheets, and set your Spreadsheet ID. Header columns: `portal, state, solicitationId, title, agency, status, postedDate, dueDateIso, daysUntilDue, urgencyTier, contactName, contactEmail, contactPhone, url, windowFrom, windowTo`.\n3. Open **Slack Alert on New Matching Bids**, connect Slack, and pick your bids channel.\n4. Run once manually to verify, then activate the daily schedule.\n\nPrice: $0.005 per run plus $0.012 per new bid summary, or $0.018 when detail pages are extracted.\nActor: https://apify.com/goodworksstudio/state-local-bids-monitor\nStarter repo: https://github.com/GoodWorksStudio/state-local-bids-starter",
+        "height": 700,
+        "width": 520,
         "color": 4
       },
-      "id": "bids-note",
+      "id": "a1bids-note",
       "name": "Setup and expected output",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -520,
-        -240
+        -560,
+        -320
       ]
     },
     {
@@ -29,12 +29,27 @@
           ]
         }
       },
-      "id": "bids-schedule",
-      "name": "Schedule Trigger",
+      "id": "a1bids-schedule",
+      "name": "Daily Schedule Trigger",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
       "position": [
         0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "function ymd(d) {\n  const y = d.getFullYear();\n  const m = String(d.getMonth() + 1).padStart(2, '0');\n  const day = String(d.getDate()).padStart(2, '0');\n  return `${y}-${m}-${day}`;\n}\nconst today = new Date();\nconst yesterday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);\nreturn [{\n  json: {\n    dateFrom: ymd(yesterday),\n    dateTo: ymd(today),\n    portals: ['texas_esbd', 'bidnet_direct', 'nyc_crol'],\n    onlyNewSinceLastRun: true,\n    monitorKey: 'daily-bids-feed',\n    fetchDetails: true,\n    maxItems: 25,\n  },\n}];"
+      },
+      "id": "a1bids-code",
+      "name": "Compute Yesterday to Today Window",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
         0
       ]
     },
@@ -55,17 +70,17 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\"portals\": [\"texas_esbd\", \"bidnet_direct\", \"nyc_crol\"], \"onlyNewSinceLastRun\": true, \"monitorKey\": \"daily-bids-feed\", \"fetchDetails\": true, \"maxItems\": 25}",
+        "jsonBody": "={{ JSON.stringify({ portals: $json.portals, onlyNewSinceLastRun: $json.onlyNewSinceLastRun, monitorKey: $json.monitorKey, fetchDetails: $json.fetchDetails, maxItems: $json.maxItems }) }}",
         "options": {
           "timeout": 300000
         }
       },
-      "id": "bids-http",
+      "id": "a1bids-http",
       "name": "Run State & Local Bids Monitor",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        260,
+        540,
         0
       ],
       "credentials": {
@@ -74,6 +89,56 @@
           "name": "Apify Bearer Auth"
         }
       }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "cond-not-award",
+              "leftValue": "={{ String($json.status || '') }}",
+              "rightValue": "Award",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            },
+            {
+              "id": "cond-not-notice",
+              "leftValue": "={{ String($json.status || '') }}",
+              "rightValue": "Notice",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            },
+            {
+              "id": "cond-still-due",
+              "leftValue": "={{ $json.daysUntilDue === null || $json.daysUntilDue === undefined || $json.daysUntilDue === '' ? 0 : Number($json.daysUntilDue) }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1bids-if",
+      "name": "Filter Active Open Bids",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        820,
+        0
+      ]
     },
     {
       "parameters": {
@@ -96,30 +161,64 @@
             "solicitationId": "={{ $json.solicitationId }}",
             "title": "={{ $json.title }}",
             "agency": "={{ $json.agency }}",
+            "status": "={{ $json.status }}",
+            "postedDate": "={{ $json.postedDate }}",
             "dueDateIso": "={{ $json.dueDateIso }}",
             "daysUntilDue": "={{ $json.daysUntilDue }}",
             "urgencyTier": "={{ $json.urgencyTier }}",
-            "priorityScore": "={{ $json.priorityScore }}",
             "contactName": "={{ $json.contactName }}",
             "contactEmail": "={{ $json.contactEmail }}",
             "contactPhone": "={{ $json.contactPhone }}",
-            "url": "={{ $json.url }}"
+            "url": "={{ $json.url }}",
+            "windowFrom": "={{ $('Compute Yesterday to Today Window').first().json.dateFrom }}",
+            "windowTo": "={{ $('Compute Yesterday to Today Window').first().json.dateTo }}"
           }
         },
         "options": {}
       },
-      "id": "bids-sheets",
-      "name": "Google Sheets Append Row",
+      "id": "a1bids-sheets",
+      "name": "Google Sheets Append Bid Row",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
       "position": [
-        540,
-        0
+        1100,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "YOUR_SLACK_CHANNEL_ID",
+          "mode": "id"
+        },
+        "text": "={{ `*New open bid:* ${$json.title}\\n*Agency:* ${$json.agency || 'n/a'} | *Portal:* ${$json.portal} | *State:* ${$json.state || 'n/a'}\\n*Status:* ${$json.status} | *Due:* ${$json.dueDateIso || $json.dueDate || 'n/a'} (${$json.daysUntilDue ?? 'n/a'} days)\\n*Contact:* ${$json.contactName || 'N/A'} | ${$json.contactEmail || 'N/A'} | ${$json.contactPhone || 'N/A'}\\n*Link:* ${$json.url}` }}",
+        "otherOptions": {}
+      },
+      "id": "a1bids-slack",
+      "name": "Slack Alert on New Matching Bids",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        120
       ]
     }
   ],
   "connections": {
-    "Schedule Trigger": {
+    "Daily Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Compute Yesterday to Today Window",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compute Yesterday to Today Window": {
       "main": [
         [
           {
@@ -134,11 +233,28 @@
       "main": [
         [
           {
-            "node": "Google Sheets Append Row",
+            "node": "Filter Active Open Bids",
             "type": "main",
             "index": 0
           }
         ]
+      ]
+    },
+    "Filter Active Open Bids": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets Append Bid Row",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Slack Alert on New Matching Bids",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
       ]
     }
   },
