@@ -204,6 +204,38 @@
         1100,
         120
       ]
+    },
+    {
+      "parameters": {
+        "content": "## The business problem this solves\n\nGovernment buyers post open bids across many state and city portals. Contractors, agencies, and suppliers who check each portal by hand lose hours every week, and a bid found after its due date is a lost opportunity.\n\nThis workflow is a daily bid-discovery assistant for teams that sell to government:\n\n- **Contractors and suppliers** see new open solicitations without visiting each portal.\n- **GovCon business-development teams** get a shared bid sheet with due dates and buyer contacts.\n- **Proposal teams** get a Slack ping while there is still time to respond.\n\nEach morning it pulls bids that are new since the previous run, keeps only active open bids that are still due, logs them to Google Sheets, and alerts Slack with the agency, due date, buyer contact, and link.",
+        "height": 520,
+        "width": 520,
+        "color": 4
+      },
+      "id": "a1bids-note-problem",
+      "name": "Business problem and who it helps",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1120,
+        -320
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## What lands in your Google Sheet and Slack\n\n**Google Sheets bid log (one row per active open bid):**\n- `portal`, `state` - where the bid was posted\n- `solicitationId`, `title`, `agency` - what the bid is and who posted it\n- `status`, `postedDate` - current status and posting date\n- `dueDateIso`, `daysUntilDue`, `urgencyTier` - deadline and how soon it closes\n- `contactName`, `contactEmail`, `contactPhone` - buyer contact\n- `url` - direct link to the solicitation\n- `windowFrom`, `windowTo` - the daily monitoring window for this run\n\n**Slack alert (one message per new matching bid):** title, agency, portal, state, status, due date and days left, buyer contact, and link.\n\nTip: add the header row above to Sheet1 before the first run.",
+        "height": 560,
+        "width": 520,
+        "color": 6
+      },
+      "id": "a1bids-note-output",
+      "name": "Output columns",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1120,
+        240
+      ]
     }
   ],
   "connections": {
