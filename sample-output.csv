@@ -1,4 +1,11 @@
-portal,state,solicitationId,title,agency,dueDateIso,daysUntilDue,urgencyTier,priorityScore,contactName,contactEmail,contactPhone,url
-texas_esbd,TX,IW274886,Herbicides,Tx Dept Crim. Justice/inst Div - 696,2026-12-31,4,SOON,93,Catherine Cain,Catherine.Cain@tdcj.texas.gov,(936) 437-3866,https://www.txsmartbuy.gov/esbd/IW274886
-nyc_crol,NY,20261217029,Rubber Edges and Accessories,Sanitation,2026-12-24,-3,OPEN,45,,PublicComments@dsny.nyc.gov,,https://a856-cityrecord.nyc.gov/RequestDetail/20261217029
-texas_esbd,TX,IW274825,Herbicides,Tx Dept Crim. Justice/inst Div - 696,2026-12-31,4,SOON,93,Catherine Cain,Catherine.Cain@tdcj.texas.gov,(936) 437-3866,https://www.txsmartbuy.gov/esbd/IW274825
+portal,state,solicitationId,title,agency,dueDateIso,daysUntilDue,urgencyTier,priorityScore,status,contactName,contactEmail,contactPhone,url
+texas_esbd,TX,IW274999,IW274999,Tx Dept Crim. Justice/inst Div - 696,2026-12-28,0,CRITICAL,100,Posted,Nahomy Pabon,nahomy.pabon@tdcj.texas.gov,(936) 437-3854,https://www.txsmartbuy.gov/esbd/IW274999
+nyc_crol,NY,20261217029,Rubber Edges and Accessories,Sanitation,2026-12-24,-4,OPEN,43,Notice,,PublicComments@dsny.nyc.gov,,https://a856-cityrecord.nyc.gov/RequestDetail/20261217029
+texas_esbd,TX,601340000067335,"Exercise Equipment, Installation and Training",Texas Department of Transportation,2026-12-28,0,CRITICAL,100,Addendum Posted,Jane Graf,Jane.Graf@txdot.gov,682-217-4624,https://www.txsmartbuy.gov/esbd/601340000067335
+nyc_crol,NY,20261217022,Copado Software,Housing Preservation and Development,2026-12-24,-4,OPEN,31,Award,,,,https://a856-cityrecord.nyc.gov/RequestDetail/20261217022
+texas_esbd,TX,739-SL3845309,IFB 739-SL3845309 Nano Temper Monolith X,Texas Tech Health Science Cnt - 739,2026-12-28,0,CRITICAL,100,Posted,John Rodriguez,John.rodriguez@ttuhsc.edu,(806) 743-7391,https://www.txsmartbuy.gov/esbd/739-SL3845309
+nyc_crol,NY,20261217024,Solutions for In-Person Payments,Finance,2027-01-25,28,STANDARD,47,Solicitation,,,,https://a856-cityrecord.nyc.gov/RequestDetail/20261217024
+texas_esbd,TX,601320000072626,Modular Building Rental,Texas Department of Transportation,2026-12-28,0,CRITICAL,100,Addendum Posted,Meagan McKusker,Meagan.McKusker@txdot.gov,409-383-4197,https://www.txsmartbuy.gov/esbd/601320000072626
+nyc_crol,NY,20261217026,Installation and provision of internet services at HPDs Bronx Family Living Center,Housing Preservation and Development,2026-12-24,-4,OPEN,31,Notice,,,,https://a856-cityrecord.nyc.gov/RequestDetail/20261217026
+texas_esbd,TX,601440000055108,Bridge Analysis and Load Rating Software,Texas Department of Transportation,2026-12-28,0,CRITICAL,100,Posted,Tashauna Butler,tashauna.JonesButler@txdot.gov,817-475-0691,https://www.txsmartbuy.gov/esbd/601440000055108
+nyc_crol,NY,20261217025,LEGAL SERVICES,Dept. of Social Svcs/Human Resources Administration,2026-12-24,-4,OPEN,43,Notice,,PublicComments@dss.nyc.gov,,https://a856-cityrecord.nyc.gov/RequestDetail/20261217025

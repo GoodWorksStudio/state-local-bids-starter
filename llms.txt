@@ -19,8 +19,8 @@ Checking multiple state and municipal bid portals manually wastes hours and surf
 ## Pricing
 
 Pay per event. $0.005 per run plus $0.012 per bid returned ($0.006 extra per bid only when fetchDetails is true and detail content is extracted).
-100 new bids (without detail pages) = $1.21 ($0.005 run start + $0.012 x 100).
-100 new bids with extracted detail pages = $1.81.
+100 new bids (without detail pages) = $1.205 ($0.005 run start + $0.012 x 100).
+100 new bids with extracted detail pages = $1.805.
 In Recurring Monitor mode (onlyNewSinceLastRun: true), already-delivered bids are skipped and not charged.
 
 ## Verified example
