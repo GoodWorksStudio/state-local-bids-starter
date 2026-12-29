@@ -1,0 +1,1269 @@
+{
+  "name": "Find new state and local government bids and send one digest sorted by deadline",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "6871f941-2ca6-47b5-99a7-53a3350d4572",
+      "name": "Dry run with sample data (no accounts)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -220
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "3a3f442b-430c-4817-8b77-9b870394a3ea",
+      "name": "Check for bids now",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "id": "413751c4-f084-4aaa-a8d6-9a2667d8ccc6",
+      "name": "Every weekday at 7 AM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "afd13a4c-d87a-4d6d-82df-d64cae521a53",
+              "name": "dryRunTrigger",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "39ae9f40-5a3f-4b89-87b7-954bd6a51b88",
+      "name": "Mark dry run",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        240,
+        -220
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d37feee6-92b8-4860-acc2-08f860befad1",
+              "name": "dryRunTrigger",
+              "value": false,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "02b0433f-24a8-44dd-a0c3-c80fb387150d",
+      "name": "Mark live run",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        240,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "68536460-d0ce-46d0-b3f8-e2d113774cb4",
+              "name": "dryRun",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "80d5ee31-151f-4e8f-b4fc-99a950be926c",
+              "name": "portals",
+              "value": "texas_esbd, bidnet_direct, nyc_crol",
+              "type": "string"
+            },
+            {
+              "id": "d79768b3-deb4-4caf-8066-b33bbef3723f",
+              "name": "monitorKey",
+              "value": "n8n-daily-bids",
+              "type": "string"
+            },
+            {
+              "id": "b7c56b4d-2d57-42bc-b1b6-d9cdaf047fad",
+              "name": "includeKeywords",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "9399aaf1-f575-4816-ab62-d5e645545b43",
+              "name": "excludeKeywords",
+              "value": "award, public comment",
+              "type": "string"
+            },
+            {
+              "id": "42fa0133-8d48-46c4-941d-320c6e6f66a3",
+              "name": "states",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "ef027082-dc51-4531-9fa7-c6c853fe5f54",
+              "name": "urgentWithinDays",
+              "value": 5,
+              "type": "number"
+            },
+            {
+              "id": "fb0e0979-9c4e-4183-aa93-875c214d3e9d",
+              "name": "skipIfDueWithinDays",
+              "value": 1,
+              "type": "number"
+            },
+            {
+              "id": "e2134fe5-1b92-4b12-acda-ed19ec34f776",
+              "name": "maxBidsPerRun",
+              "value": 50,
+              "type": "number"
+            },
+            {
+              "id": "98278d05-c8d7-45c5-8b73-295ad7e0e8da",
+              "name": "maxApifyChargeUsd",
+              "value": 1,
+              "type": "number"
+            },
+            {
+              "id": "17c62791-a5df-4055-a904-7c13d4a85c6c",
+              "name": "spreadsheetId",
+              "value": "YOUR_GOOGLE_SHEET_ID",
+              "type": "string"
+            },
+            {
+              "id": "346e3abc-e058-48aa-8994-c1c359b88c7a",
+              "name": "bidsTab",
+              "value": "Bids",
+              "type": "string"
+            },
+            {
+              "id": "fc6911c5-e0ab-412d-bdd1-e2414328ca31",
+              "name": "slackChannel",
+              "value": "YOUR_SLACK_CHANNEL_ID",
+              "type": "string"
+            },
+            {
+              "id": "23cd1538-5815-4269-8c0d-33efdc83f5d9",
+              "name": "digestEmailTo",
+              "value": "YOUR_EMAIL",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {},
+        "includeOtherFields": true
+      },
+      "id": "c157048d-4787-4874-aede-d93d217407a4",
+      "name": "Bid settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        480,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const s = Object.assign({}, $input.first().json);\nconst problems = [];\nconst dryRun = s.dryRunTrigger === true || s.dryRun === true;\nconst list = (v) => String(v || '').split(',').map((x) => x.trim()).filter(Boolean);\nconst portals = list(s.portals).map((x) => x.toLowerCase());\nconst known = ['texas_esbd', 'bidnet_direct', 'nyc_crol'];\nif (!portals.length) problems.push('portals is empty');\nfor (const p of portals) if (!known.includes(p)) problems.push('unknown portal ' + p + ' (use texas_esbd, bidnet_direct or nyc_crol)');\nconst num = (v, name, min, max) => { const n = Number(v); if (!Number.isFinite(n) || n < min || n > max) problems.push(name + ' must be from ' + min + ' to ' + max); return n; };\nconst urgentWithinDays = num(s.urgentWithinDays, 'urgentWithinDays', 0, 90);\nconst skipIfDueWithinDays = num(s.skipIfDueWithinDays, 'skipIfDueWithinDays', 0, 30);\nconst maxBidsPerRun = num(s.maxBidsPerRun, 'maxBidsPerRun', 1, 500);\nconst maxApifyChargeUsd = num(s.maxApifyChargeUsd, 'maxApifyChargeUsd', 0.05, 100);\nconst states = list(s.states).map((x) => x.toUpperCase());\nfor (const st of states) if (!/^[A-Z]{2}$/.test(st)) problems.push('states must be 2-letter codes (got ' + st + ')');\nconst placeholder = (v) => !v || String(v).startsWith('YOUR_');\nif (!dryRun) {\n  if (placeholder(s.spreadsheetId)) problems.push('spreadsheetId is still the placeholder YOUR_GOOGLE_SHEET_ID');\n  if (placeholder(s.slackChannel)) problems.push('slackChannel is still the placeholder YOUR_SLACK_CHANNEL_ID');\n  if (placeholder(s.digestEmailTo)) problems.push('digestEmailTo is still the placeholder YOUR_EMAIL');\n}\nreturn [{ json: {\n  dryRun, portals,\n  monitorKey: String(s.monitorKey || 'n8n-daily-bids'),\n  includeKeywords: list(s.includeKeywords).map((x) => x.toLowerCase()),\n  excludeKeywords: list(s.excludeKeywords).map((x) => x.toLowerCase()),\n  states, urgentWithinDays, skipIfDueWithinDays, maxBidsPerRun, maxApifyChargeUsd,\n  spreadsheetId: String(s.spreadsheetId || ''),\n  bidsTab: String(s.bidsTab || 'Bids'),\n  slackChannel: String(s.slackChannel || ''),\n  digestEmailTo: String(s.digestEmailTo || ''),\n  settingsOk: problems.length === 0,\n  settingsProblems: problems,\n} }];"
+      },
+      "id": "b47ceae7-41d8-4d76-8533-7b4fe086b639",
+      "name": "Check bid settings",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "0d7eea09-c490-4b45-913a-f614bb7b3acd",
+              "leftValue": "={{ $json.settingsOk }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "8e0103cb-5369-4cc0-ab50-378aa10aee83",
+      "name": "Settings valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        960,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "2b53f2e3-b9cf-40bb-936a-ba4d13a7672a",
+              "leftValue": "={{ $json.dryRun }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b2e0f0a8-0c1a-4bc5-ac87-bbfb1074dc69",
+      "name": "Dry run?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1200,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Real bids from a Good Works Studio verified run (December 27, 2026). Due dates are moved relative to today\n// so the dry run keeps showing urgent and upcoming bids. sampleLogged imitates bids already saved in the sheet.\nconst sampleBids = [{\"portal\":\"texas_esbd\",\"state\":\"TX\",\"solicitationId\":\"IW274999\",\"title\":\"IW274999\",\"agency\":\"Tx Dept Crim. Justice/inst Div - 696\",\"postedDate\":\"12/14/2026\",\"status\":\"Posted\",\"categoryOrCode\":\"54545-Metalworking Machines And Tools, (Not Itemized Herein), Portable And Stationary;\",\"url\":\"https://www.txsmartbuy.gov/esbd/IW274999\",\"dueDateIso\":\"2026-12-28\",\"contactName\":\"Nahomy Pabon\",\"contactEmail\":\"nahomy.pabon@tdcj.texas.gov\",\"contactPhone\":\"(936) 437-3854\",\"detailSnippet\":\"The Texas Department of Criminal Justice (TDCJ) is currently requesting responses to establish a purchase order for the procurement of 28-Ton Plasma/Punch\",\"sampleDueInDays\":2},{\"portal\":\"nyc_crol\",\"state\":\"NY\",\"solicitationId\":\"20261217029\",\"title\":\"Rubber Edges and Accessories\",\"agency\":\"Sanitation\",\"postedDate\":\"2026-12-24\",\"status\":\"Notice\",\"categoryOrCode\":\"Public Comment on Contract Awards\",\"url\":\"https://a856-cityrecord.nyc.gov/RequestDetail/20261217029\",\"dueDateIso\":\"2026-12-24\",\"contactName\":null,\"contactEmail\":\"PublicComments@dsny.nyc.gov\",\"contactPhone\":null,\"detailSnippet\":\"This is a notice that NYC Department of Sanitation is seeking comments from the public about the proposed contract below.\\nContract Type: Contract\\nContractor: Aldoray & Associates Corp\\nContractor Address : 8520 Foster Ave\",\"sampleDueInDays\":null},{\"portal\":\"texas_esbd\",\"state\":\"TX\",\"solicitationId\":\"601340000067335\",\"title\":\"Exercise Equipment, Installation and Training\",\"agency\":\"Texas Department of Transportation\",\"postedDate\":\"12/4/2026\",\"status\":\"Addendum Posted\",\"categoryOrCode\":\"80557-Gymnasium Apparatus And Equipment: Bicycle Trainers, Climbing Ropes, Exerciser Units, Game Standards, Horizontal, Parallel, And Stall Bars\",\"url\":\"https://www.txsmartbuy.gov/esbd/601340000067335\",\"dueDateIso\":\"2026-12-28\",\"contactName\":\"Jane Graf\",\"contactEmail\":\"Jane.Graf@txdot.gov\",\"contactPhone\":\"682-217-4624\",\"detailSnippet\":\"EXERCISE EQUIPMENT, AND PARTS ANDACCESSORIES\",\"sampleDueInDays\":5},{\"portal\":\"nyc_crol\",\"state\":\"NY\",\"solicitationId\":\"20261217022\",\"title\":\"Copado Software\",\"agency\":\"Housing Preservation and Development\",\"postedDate\":\"2026-12-24\",\"status\":\"Award\",\"categoryOrCode\":\"Goods\",\"url\":\"https://a856-cityrecord.nyc.gov/RequestDetail/20261217022\",\"dueDateIso\":\"2026-12-24\",\"contactName\":null,\"contactEmail\":null,\"contactPhone\":null,\"detailSnippet\":\"The New York City Department of Housing Preservation & Development (\u201cHPD\u201d or \u201cthe agency\u201d) as part of the Housing Project Management System (HPMS) project, we are requesting Copado licenses to support the development tea\",\"sampleDueInDays\":null},{\"portal\":\"texas_esbd\",\"state\":\"TX\",\"solicitationId\":\"739-SL3845309\",\"title\":\"IFB 739-SL3845309 Nano Temper Monolith X\",\"agency\":\"Texas Tech Health Science Cnt - 739\",\"postedDate\":\"12/11/2026\",\"status\":\"Posted\",\"categoryOrCode\":\"49308-Biochemical Research Equipment, Laboratory: DNA Synthesizers, Enzyme Analyzers, Respirometers, etc.;\\n49335-Fluorometers and Spectrofluorometers, Laboratory;\\n49342-Gas Analysis and Monitoring Equipment, Laboratory, For CO2 Oxygen, etc., in Gas Mixtures;\",\"url\":\"https://www.txsmartbuy.gov/esbd/739-SL3845309\",\"dueDateIso\":\"2026-12-28\",\"contactName\":\"John Rodriguez\",\"contactEmail\":\"John.rodriguez@ttuhsc.edu\",\"contactPhone\":\"(806) 743-7391\",\"detailSnippet\":\"The Texas Tech University Health Sciences Center (\u201cTTUHSC\u201d), a part of the Texas Tech University System, seeks bids from qualified firms for Nano Temper Monolith X (the \u201cProducts\u201d).\",\"sampleDueInDays\":1},{\"portal\":\"nyc_crol\",\"state\":\"NY\",\"solicitationId\":\"20261217024\",\"title\":\"Solutions for In-Person Payments\",\"agency\":\"Finance\",\"postedDate\":\"2026-12-24\",\"status\":\"Solicitation\",\"categoryOrCode\":\"Services (other than human services)\",\"url\":\"https://a856-cityrecord.nyc.gov/RequestDetail/20261217024\",\"dueDateIso\":\"2027-01-25\",\"contactName\":null,\"contactEmail\":null,\"contactPhone\":null,\"detailSnippet\":\"The New York City Department of Finance is issuing a Request for Information (RFI) for \\\"Solutions for In-Person Payments\\\"\u00a0to gather information on products and/or systems and/or services that can support the City's abili\",\"sampleDueInDays\":21},{\"portal\":\"texas_esbd\",\"state\":\"TX\",\"solicitationId\":\"601320000072626\",\"title\":\"Modular Building Rental\",\"agency\":\"Texas Department of Transportation\",\"postedDate\":\"12/11/2026\",\"status\":\"Addendum Posted\",\"categoryOrCode\":\"97108-Building, Fabricated, Pre-Fabricated Or Pre-Manufactured, Rental Or Lease\",\"url\":\"https://www.txsmartbuy.gov/esbd/601320000072626\",\"dueDateIso\":\"2026-12-28\",\"contactName\":\"Meagan McKusker\",\"contactEmail\":\"Meagan.McKusker@txdot.gov\",\"contactPhone\":\"409-383-4197\",\"detailSnippet\":\"Modular Building Rental NOTE: All information or changes related to this solicitation will be posted on this website. Respondents must monitor this website for any addendums, additional documents, questions and answers, \",\"sampleDueInDays\":3},{\"portal\":\"nyc_crol\",\"state\":\"NY\",\"solicitationId\":\"20261217026\",\"title\":\"Installation and provision of internet services at HPD\\u001as Bronx Family Living Center\",\"agency\":\"Housing Preservation and Development\",\"postedDate\":\"2026-12-24\",\"status\":\"Notice\",\"categoryOrCode\":\"Public Comment on Contract Awards\",\"url\":\"https://a856-cityrecord.nyc.gov/RequestDetail/20261217026\",\"dueDateIso\":\"2026-12-24\",\"contactName\":null,\"contactEmail\":null,\"contactPhone\":null,\"detailSnippet\":\"This is a notice that the New York City Department of Housing Preservation and Development (HPD) is seeking comments from the public about the proposed contract below.\\nContract Type: Contract\\nContractor: Corporate Biznis\",\"sampleDueInDays\":null},{\"portal\":\"texas_esbd\",\"state\":\"TX\",\"solicitationId\":\"601440000055108\",\"title\":\"Bridge Analysis and Load Rating Software\",\"agency\":\"Texas Department of Transportation\",\"postedDate\":\"12/4/2026\",\"status\":\"Posted\",\"categoryOrCode\":\"92046-*Software Updating and Upgrading Services\",\"url\":\"https://www.txsmartbuy.gov/esbd/601440000055108\",\"dueDateIso\":\"2026-12-28\",\"contactName\":\"Tashauna Butler\",\"contactEmail\":\"tashauna.JonesButler@txdot.gov\",\"contactPhone\":\"817-475-0691\",\"detailSnippet\":\"This is a re-advertisement of Solicitation No. 601440000052582 to establish a contract to purchase CSiBridge or a TxDOT-approved equivalent Structural and Bridge Engineering Analysis and Design Software solution, includi\",\"sampleDueInDays\":9},{\"portal\":\"nyc_crol\",\"state\":\"NY\",\"solicitationId\":\"20261217025\",\"title\":\"LEGAL SERVICES\",\"agency\":\"Dept. of Social Svcs/Human Resources Administration\",\"postedDate\":\"2026-12-24\",\"status\":\"Notice\",\"categoryOrCode\":\"Public Comment on Contract Awards\",\"url\":\"https://a856-cityrecord.nyc.gov/RequestDetail/20261217025\",\"dueDateIso\":\"2026-12-24\",\"contactName\":null,\"contactEmail\":\"PublicComments@dss.nyc.gov\",\"contactPhone\":null,\"detailSnippet\":\"This is a notice that NYC Department of Social Services/HRA is seeking comments from the public about the proposed contract listed below.\\nContract Type: General Contract \u2013 CT1\\nContractor : Catholic Charities Community Se\",\"sampleDueInDays\":null}];\nconst sampleLogged = [\"texas_esbd|601440000055108\"];\nconst iso = (days) => DateTime.now().plus({ days }).toFormat('yyyy-MM-dd');\nreturn [{ json: { sampleBids: sampleBids.map((b) => Object.assign({}, b, { dueDateIso: b.sampleDueInDays === null ? b.dueDateIso : iso(b.sampleDueInDays) })), sampleLogged } }];"
+      },
+      "id": "fd0becf5-c3b8-4ff0-b23c-6b19a4755a49",
+      "name": "Load sample bids and bid log",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.apify.com/v2/acts/goodworksstudio~state-local-bids-monitor/run-sync-get-dataset-items?format=json&memory=512&timeout=280&maxTotalChargeUsd={{ $json.maxApifyChargeUsd }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ portals: $json.portals, onlyNewSinceLastRun: true, monitorKey: $json.monitorKey, fetchDetails: true, maxItems: $json.maxBidsPerRun }) }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "563a108b-1af2-40b8-b6b6-42dc4ccccbc4",
+      "name": "Fetch new bids from Apify",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1440,
+        20
+      ],
+      "onError": "continueRegularOutput",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "94d6dde8-6a2f-4036-9215-16e98e1842cf",
+              "leftValue": "={{ $json.error }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "notExists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "7924f37e-11e5-425f-9f1e-8d34eaf1e10d",
+      "name": "Bid fetch ok?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1680,
+        20
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Check bid settings').first().json.spreadsheetId }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $('Check bid settings').first().json.bidsTab }}",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "f490badf-efac-4204-b491-8a6cc68e03c8",
+      "name": "Read bids already logged",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1920,
+        20
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d1498d89-ad06-4465-b76d-adad7a681b55",
+              "leftValue": "={{ $json.error }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "notExists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "d5fbe502-1884-4237-b603-78913e0d9cd3",
+      "name": "Bid log readable?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2160,
+        20
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Check bid settings').first().json;\nconst dry = cfg.dryRun === true;\nlet bids = [];\nconst logged = new Set();\nif (dry) {\n  const s = $('Load sample bids and bid log').first().json;\n  bids = s.sampleBids || [];\n  for (const k of s.sampleLogged || []) logged.add(String(k));\n} else {\n  bids = $('Fetch new bids from Apify').all().map((i) => i.json || {}).filter((b) => b.solicitationId || b.title);\n  for (const r of $('Read bids already logged').all().map((i) => i.json || {})) if (r.bidKey) logged.add(String(r.bidKey));\n}\nconst today = DateTime.now().startOf('day');\nconst stats = { fetched: 0, alreadyLogged: 0, duplicateInRun: 0, closedOrAwarded: 0, pastDue: 0, tooLittleTime: 0, keywordMiss: 0, excludedKeyword: 0, outsideStates: 0 };\nconst seen = new Set();\nconst kept = [];\nconst closed = ['award', 'awarded', 'closed', 'cancelled', 'canceled', 'notice'];\nfor (const b of bids) {\n  stats.fetched++;\n  const key = String(b.portal || '') + '|' + String(b.solicitationId || b.url || b.title);\n  if (logged.has(key)) { stats.alreadyLogged++; continue; }\n  if (seen.has(key)) { stats.duplicateInRun++; continue; }\n  seen.add(key);\n  const status = String(b.status || '').toLowerCase();\n  if (closed.includes(status)) { stats.closedOrAwarded++; continue; }\n  let days = null;\n  if (b.dueDateIso) {\n    const due = DateTime.fromISO(String(b.dueDateIso)).startOf('day');\n    if (due.isValid) days = Math.round(due.diff(today, 'days').days);\n  }\n  if (days !== null && days < 0) { stats.pastDue++; continue; }\n  if (days !== null && days < cfg.skipIfDueWithinDays) { stats.tooLittleTime++; continue; }\n  const hay = [b.title, b.agency, b.categoryOrCode, b.detailText, b.detailSnippet].filter(Boolean).join(' ').toLowerCase();\n  if (cfg.includeKeywords.length && !cfg.includeKeywords.some((k) => hay.includes(k))) { stats.keywordMiss++; continue; }\n  const hit = cfg.excludeKeywords.find((k) => hay.includes(k));\n  if (hit) { stats.excludedKeyword++; continue; }\n  const state = String(b.state || '').toUpperCase();\n  if (cfg.states.length && !cfg.states.includes(state)) { stats.outsideStates++; continue; }\n  const deadlineGroup = days === null ? 'No due date listed' : (days <= cfg.urgentWithinDays ? 'Urgent' : 'Upcoming');\n  kept.push({\n    bidKey: key,\n    deadlineGroup,\n    daysUntilDue: days === null ? '' : days,\n    dueDate: b.dueDateIso || b.dueDate || '',\n    title: b.title || '',\n    agency: b.agency || '',\n    portal: b.portal || '',\n    state,\n    status: b.status || '',\n    solicitationId: b.solicitationId || '',\n    category: String(b.categoryOrCode || '').replace(/\\s+/g, ' ').slice(0, 200),\n    contactName: b.contactName || '',\n    contactEmail: b.contactEmail || '',\n    contactPhone: b.contactPhone || '',\n    url: b.url || '',\n  });\n}\nconst order = { Urgent: 0, Upcoming: 1, 'No due date listed': 2 };\nkept.sort((a, b) => (order[a.deadlineGroup] - order[b.deadlineGroup]) || ((a.daysUntilDue === '' ? 9999 : a.daysUntilDue) - (b.daysUntilDue === '' ? 9999 : b.daysUntilDue)));\nconst summary = Object.assign({ dryRun: dry, newBids: kept.length, urgent: kept.filter((k) => k.deadlineGroup === 'Urgent').length }, stats);\nif (!kept.length) return [{ json: Object.assign({ noNewBids: true }, summary) }];\nreturn kept.map((k) => ({ json: Object.assign({ noNewBids: false }, k, { runSummary: summary }) }));"
+      },
+      "id": "8ce30f61-ea84-4086-96b2-15e435887cdb",
+      "name": "Dedupe, filter and rank bids by deadline",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2400,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f73e5a93-a22d-4a78-86f4-977292c9dfdc",
+              "leftValue": "={{ $json.noNewBids }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a5d7b07e-4b9b-4319-8d40-6df627b7d826",
+      "name": "Any new bids?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2640,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "fc12d116-d0a1-4cbc-b8ab-54ea2db3bc82",
+              "leftValue": "={{ $('Check bid settings').first().json.dryRun }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "8c90bec9-dc32-44e8-81f0-ec5a6614d6de",
+      "name": "Dry run (skip writes)?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2880,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Check bid settings').first().json.spreadsheetId }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $('Check bid settings').first().json.bidsTab }}",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "bidKey": "={{ $json.bidKey }}",
+            "deadlineGroup": "={{ $json.deadlineGroup }}",
+            "daysUntilDue": "={{ $json.daysUntilDue }}",
+            "dueDate": "={{ $json.dueDate }}",
+            "title": "={{ $json.title }}",
+            "agency": "={{ $json.agency }}",
+            "portal": "={{ $json.portal }}",
+            "state": "={{ $json.state }}",
+            "status": "={{ $json.status }}",
+            "solicitationId": "={{ $json.solicitationId }}",
+            "category": "={{ $json.category }}",
+            "contactName": "={{ $json.contactName }}",
+            "contactEmail": "={{ $json.contactEmail }}",
+            "contactPhone": "={{ $json.contactPhone }}",
+            "url": "={{ $json.url }}",
+            "loggedAt": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "91e5278d-e4bf-4c21-96d1-0b13a2d1b62a",
+      "name": "Log new bids to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3120,
+        -320
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "4fc1f542-13f8-45b3-b1de-45e23433de32",
+              "leftValue": "={{ $json.error }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "notExists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "64e51bd6-e6fb-4ce1-8756-4a18ffc6de74",
+      "name": "Bid log write ok?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        3360,
+        -320
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const bids = $('Dedupe, filter and rank bids by deadline').all().map((i) => i.json).filter((b) => !b.noNewBids);\nconst summary = bids.length ? bids[0].runSummary : {};\nconst fmt = (b) => '- [' + b.deadlineGroup + '] ' + b.title + ' | ' + (b.agency || 'agency n/a') + ' | ' + b.state + ' | due ' + (b.dueDate || 'not listed') + (b.daysUntilDue === '' ? '' : ' (' + b.daysUntilDue + ' days)') + (b.contactEmail || b.contactName ? ' | contact: ' + [b.contactName, b.contactEmail, b.contactPhone].filter(Boolean).join(', ') : '') + ' | ' + b.url;\nconst groups = ['Urgent', 'Upcoming', 'No due date listed'];\nconst parts = [];\nfor (const g of groups) { const rows = bids.filter((b) => b.deadlineGroup === g); if (rows.length) parts.push(g + ' (' + rows.length + '):\\n' + rows.map(fmt).join('\\n')); }\nconst skipped = 'Skipped: ' + (summary.alreadyLogged || 0) + ' already logged, ' + (summary.closedOrAwarded || 0) + ' awards/notices/closed, ' + ((summary.pastDue || 0) + (summary.tooLittleTime || 0)) + ' past due or too close, ' + ((summary.keywordMiss || 0) + (summary.excludedKeyword || 0) + (summary.outsideStates || 0)) + ' outside keyword/state filters.';\nconst header = 'New state and local bids: ' + bids.length + ' (' + (summary.urgent || 0) + ' urgent)';\nconst text = header + '\\n' + skipped + '\\n\\n' + parts.join('\\n\\n');\nconst esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');\nconst html = '<p><b>' + esc(header) + '</b><br>' + esc(skipped) + '</p>' + groups.map((g) => { const rows = bids.filter((b) => b.deadlineGroup === g); return rows.length ? '<p><b>' + g + ' (' + rows.length + ')</b></p><ul>' + rows.map((b) => '<li>' + esc(b.title) + ' | ' + esc(b.agency || '') + ' | ' + esc(b.state) + ' | due ' + esc(b.dueDate || 'not listed') + (b.contactEmail ? ' | ' + esc(b.contactEmail) : '') + ' | <a href=\"' + esc(b.url) + '\">listing</a></li>').join('') + '</ul>' : ''; }).join('');\nreturn [{ json: { subject: header, digestText: text, digestHtml: html, bidCount: bids.length } }];"
+      },
+      "id": "8219d19d-2ee7-4c5c-847f-6d3438a03eb4",
+      "name": "Build bid digest by deadline",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3600,
+        -320
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Check bid settings').first().json.slackChannel }}",
+          "mode": "id"
+        },
+        "text": "={{ $json.digestText }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "1dc2fe5d-7343-4138-95b2-b57acce1c6d0",
+      "name": "Post bid digest to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        3840,
+        -400
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Check bid settings').first().json.digestEmailTo }}",
+        "subject": "={{ $json.subject }}",
+        "emailType": "html",
+        "message": "={{ $json.digestHtml }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "24d74577-ecdb-4d56-b67b-ce92a1b513ac",
+      "name": "Email bid digest with Gmail",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        4080,
+        -400
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $('Dedupe, filter and rank bids by deadline').all().map((i) => i.json);\nconst bids = items.filter((b) => !b.noNewBids);\nreturn [{ json: {\n  mode: 'DRY RUN - sample data, no credentials used, nothing written or sent',\n  summary: bids.length ? bids[0].runSummary : items[0],\n  bids: bids.map((b) => ({ deadlineGroup: b.deadlineGroup, daysUntilDue: b.daysUntilDue, dueDate: b.dueDate, title: b.title, agency: b.agency, state: b.state, status: b.status, contactEmail: b.contactEmail, url: b.url })),\n} }];"
+      },
+      "id": "21ddbcd7-2ecb-4a19-8d3f-ae8c90113d5a",
+      "name": "Dry-run preview (nothing is written)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3120,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "db5b61ed-8218-428a-9981-108ffd7d60ca",
+              "leftValue": "={{ $('Check bid settings').first().json.dryRun }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "8aea2c49-74d2-4c3d-9053-a265ecc4745f",
+      "name": "No new bids: dry run?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2880,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Check bid settings').first().json.slackChannel }}",
+          "mode": "id"
+        },
+        "text": "={{ 'Bid check: no new matching open bids today. Bids returned: ' + $json.fetched + ', already logged: ' + $json.alreadyLogged + ', awards/notices/closed: ' + $json.closedOrAwarded + '.' }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "26cdd0a9-55c9-4b4b-b84e-55ec0707fd30",
+      "name": "Post no-new-bids note to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        3120,
+        200
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Check bid settings').first().json;\nconst j = $input.first().json || {};\nlet problem;\nif (cfg.settingsOk === false) problem = 'Settings problem: ' + (cfg.settingsProblems || []).join('; ');\nelse if (j.error) problem = 'A step failed: ' + (typeof j.error === 'string' ? j.error : (j.error.message || JSON.stringify(j.error)));\nelse problem = 'Unexpected response: ' + JSON.stringify(j).slice(0, 300);\nreturn [{ json: { problem, dryRun: cfg.dryRun, slackChannel: cfg.slackChannel } }];"
+      },
+      "id": "9eca461d-0fc5-46e1-8a83-82881b146474",
+      "name": "Describe the problem",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1920,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6176a954-ad79-4233-a819-570465005906",
+              "leftValue": "={{ $json.dryRun }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1f50629-1ebb-4c76-b6f5-5ed5ea158363",
+      "name": "Problem during dry run?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2160,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { mode: 'DRY RUN - problem found, nothing sent', problem: $json.problem } }];"
+      },
+      "id": "002b5860-3d04-4fc5-915b-6fa84bc1dc8e",
+      "name": "Dry-run problem preview",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2400,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $json.slackChannel }}",
+          "mode": "id"
+        },
+        "text": "={{ 'State and local bid workflow needs attention: ' + $json.problem }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "8d0ca14f-7d61-4afb-90a0-5f2430b1053c",
+      "name": "Post bid problem alert",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        2400,
+        540
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {},
+      "id": "9cc97db1-6a3a-4cbb-9988-ec42d8482f13",
+      "name": "When this workflow errors",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        680
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "YOUR_SLACK_CHANNEL_ID",
+          "mode": "id"
+        },
+        "text": "={{ 'State and local bid workflow failed: ' + ($json.execution && $json.execution.error ? $json.execution.error.message : 'unknown error') + ($json.execution && $json.execution.lastNodeExecuted ? ' (node: ' + $json.execution.lastNodeExecuted + ')' : '') }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "0fb151cc-7103-4b07-9e81-39213e643147",
+      "name": "Post workflow error alert",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        260,
+        680
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "content": "## Find new state and local government bids, drop awards and closed notices, and send one digest sorted by deadline\n\n**Outcome and guardrails:** contractors, suppliers and bid teams see new open bids from Texas ESBD, BidNet Direct and the NYC City Record without checking portals by hand. Guardrails: the Actor returns only bids it has not delivered before, and a Google Sheet log is a second dedupe by portal and solicitation ID; awards, award notices and closed listings are dropped; past-due bids and bids due too soon to prepare are skipped; keyword and state filters apply; a failed fetch posts a problem alert. A **zero-account dry run** uses built-in sample bids. By Good Works Studio.\n\n### How it works\n1. Dry-run, manual or weekday trigger feeds **Bid settings**.\n2. A dry run loads sample bids and a sample log. A live run asks the Apify Actor for new bids, then reads the bid log.\n3. Bids are deduplicated, filtered and grouped as Urgent, Upcoming or No due date listed, soonest first.\n4. Live runs log new bids, then send one digest to Slack and email. No new bids sends a short note.\n\n### Setup\n- [ ] Click **Dry run with sample data (no accounts)**.\n- [ ] Add Apify Header Auth (Authorization: Bearer + your Apify token), Google Sheets, Slack and Gmail credentials.\n- [ ] Replace the sheet, Slack and email placeholders in **Bid settings**. Create the Bids tab with the columns in the red note.\n- [ ] Set dryRun to false, test with **Check for bids now**, then publish. Set this workflow as its own error workflow.\n\n### Customization\nSet includeKeywords, excludeKeywords, states, urgentWithinDays and skipIfDueWithinDays in **Bid settings**. Use a different monitorKey for each saved search.",
+        "height": 1160,
+        "width": 740
+      },
+      "id": "7b7d4b6b-7ea1-4da1-b86c-85fb254b12e9",
+      "name": "Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -780,
+        -720
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1 - Triggers and settings\nDry-run, manual and weekday triggers feed one settings node with portals, keywords, states and deadline rules. dryRun is true by default.",
+        "height": 380,
+        "width": 1120,
+        "color": 7
+      },
+      "id": "e25be468-dde7-48fd-9ac4-4631fff7528a",
+      "name": "Section 1 - Triggers and settings",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        -460
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2 - Sample bids or live sources\nDry runs use built-in sample bids. Live runs ask the Actor for bids not delivered before, with a spend cap, then read the bid log. Failures go to the problem branch.",
+        "height": 340,
+        "width": 1140,
+        "color": 7
+      },
+      "id": "964ceb3d-5d60-445c-86bf-8d1c5a68060e",
+      "name": "Section 2 - Sample bids or live sources",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1180,
+        -500
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3 - Dedupe, filter and rank by deadline\nSkips logged bids, awards, notices, past-due and too-soon bids, applies keyword and state filters, and groups the rest by deadline, soonest first.",
+        "height": 340,
+        "width": 460,
+        "color": 7
+      },
+      "id": "3b05bf8c-807b-43e4-86c2-31e7b9b98b8e",
+      "name": "Section 3 - Dedupe, filter and rank",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2360,
+        -500
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 4 - Log and send one digest\nLive runs log new bids, then send one Slack and email digest grouped by deadline with buyer contacts. Dry runs stop at the preview.",
+        "height": 560,
+        "width": 1400,
+        "color": 7
+      },
+      "id": "38e42b88-8444-461b-99b5-a93c89355e0b",
+      "name": "Section 4 - Log and digest",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2860,
+        -760
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 5 - No new bids and problems\nNo new bids: live runs post a short note. Bad settings, a failed fetch or a sheet error post one problem alert. The error trigger catches anything else.",
+        "height": 500,
+        "width": 2640,
+        "color": 7
+      },
+      "id": "c128cecc-bd98-4de9-9953-46de263e0c87",
+      "name": "Section 5 - No new bids and problems",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "content": "Create the Bids tab first with this header row: bidKey, deadlineGroup, daysUntilDue, dueDate, title, agency, portal, state, status, solicitationId, category, contactName, contactEmail, contactPhone, url, loggedAt",
+        "height": 180,
+        "width": 440,
+        "color": 3
+      },
+      "id": "3db5ca29-abf7-4511-9654-86ab97f14a1c",
+      "name": "Warning - Bids tab columns",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3340,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Dry run with sample data (no accounts)": {
+      "main": [
+        [
+          {
+            "node": "Mark dry run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check for bids now": {
+      "main": [
+        [
+          {
+            "node": "Mark live run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every weekday at 7 AM": {
+      "main": [
+        [
+          {
+            "node": "Mark live run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark dry run": {
+      "main": [
+        [
+          {
+            "node": "Bid settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark live run": {
+      "main": [
+        [
+          {
+            "node": "Bid settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bid settings": {
+      "main": [
+        [
+          {
+            "node": "Check bid settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check bid settings": {
+      "main": [
+        [
+          {
+            "node": "Settings valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings valid?": {
+      "main": [
+        [
+          {
+            "node": "Dry run?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Describe the problem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dry run?": {
+      "main": [
+        [
+          {
+            "node": "Load sample bids and bid log",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fetch new bids from Apify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load sample bids and bid log": {
+      "main": [
+        [
+          {
+            "node": "Dedupe, filter and rank bids by deadline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch new bids from Apify": {
+      "main": [
+        [
+          {
+            "node": "Bid fetch ok?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bid fetch ok?": {
+      "main": [
+        [
+          {
+            "node": "Read bids already logged",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Describe the problem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read bids already logged": {
+      "main": [
+        [
+          {
+            "node": "Bid log readable?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bid log readable?": {
+      "main": [
+        [
+          {
+            "node": "Dedupe, filter and rank bids by deadline",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Describe the problem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dedupe, filter and rank bids by deadline": {
+      "main": [
+        [
+          {
+            "node": "Any new bids?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any new bids?": {
+      "main": [
+        [
+          {
+            "node": "Dry run (skip writes)?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No new bids: dry run?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No new bids: dry run?": {
+      "main": [
+        [
+          {
+            "node": "Dry-run preview (nothing is written)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Post no-new-bids note to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dry run (skip writes)?": {
+      "main": [
+        [
+          {
+            "node": "Dry-run preview (nothing is written)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log new bids to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log new bids to Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Bid log write ok?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bid log write ok?": {
+      "main": [
+        [
+          {
+            "node": "Build bid digest by deadline",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Describe the problem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build bid digest by deadline": {
+      "main": [
+        [
+          {
+            "node": "Post bid digest to Slack",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Email bid digest with Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Describe the problem": {
+      "main": [
+        [
+          {
+            "node": "Problem during dry run?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Problem during dry run?": {
+      "main": [
+        [
+          {
+            "node": "Dry-run problem preview",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Post bid problem alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When this workflow errors": {
+      "main": [
+        [
+          {
+            "node": "Post workflow error alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "description": "Small contractors, agencies, and capture teams monitor open state and local government RFPs from Texas ESBD, BidNet Direct, and NYC City Record, deduplicate against Google Sheets, drop awards and closed notices, rank by deadline urgency, and send one clean digest to Slack and email. Includes a zero-credential dry-run mode on sample bids, spend cap, quiet-day branch, and error workflow."
+}
