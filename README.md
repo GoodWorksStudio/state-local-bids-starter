@@ -1,5 +1,7 @@
 # State & Local Government Bids Monitor: New RFP & Bid Alerts — Starter Kit
 
+More Good Works Studio tools & free sample: https://goodworksstudio.github.io
+
 **By Good Works Studio**
 
 Starter kit for **[State & Local Government Bids Monitor: New RFP & Bid Alerts](https://apify.com/goodworksstudio/state-local-bids-monitor)** on Apify Store: ready-to-import n8n workflow, Make.com setup guide, pinned MCP config, and verified sample output (JSON + CSV).
